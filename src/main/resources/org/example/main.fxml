@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.input.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="org.example.ui.MainWindowController">
+
+    <top>
+        <VBox>
+            <MenuBar fx:id="menuBar">
+
+                <Menu text="File">
+                    <MenuItem text="New Project" onAction="#onNewProject">
+                        <accelerator><KeyCodeCombination alt="UP" code="N" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Open..." onAction="#onOpen">
+                        <accelerator><KeyCodeCombination alt="UP" code="O" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Save" onAction="#onSave">
+                        <accelerator><KeyCodeCombination alt="UP" code="S" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Save As..." onAction="#onSaveAs">
+                        <accelerator><KeyCodeCombination alt="UP" code="S" control="DOWN" meta="UP" shift="DOWN" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Export as PDF..." onAction="#onExportPdf"/>
+                    <MenuItem text="Export as Text..." onAction="#onExportTxt"/>
+                    <SeparatorMenuItem/>
+                    <CheckMenuItem fx:id="autoSaveToggle" text="Auto-Save" onAction="#onToggleAutoSave"/>
+                    <MenuItem text="Set Auto-Save Interval..." onAction="#onSetAutoSaveInterval"/>
+                </Menu>
+
+                <Menu text="Edit">
+                    <MenuItem text="Undo" onAction="#onUndo">
+                        <accelerator><KeyCodeCombination alt="UP" code="Z" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Redo" onAction="#onRedo">
+                        <accelerator><KeyCodeCombination alt="UP" code="Y" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <SeparatorMenuItem/>
+                    <MenuItem text="Cut" onAction="#onCut">
+                        <accelerator><KeyCodeCombination alt="UP" code="X" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Copy" onAction="#onCopy">
+                        <accelerator><KeyCodeCombination alt="UP" code="C" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                    <MenuItem text="Paste" onAction="#onPaste">
+                        <accelerator><KeyCodeCombination alt="UP" code="V" control="DOWN" meta="UP" shift="UP" shortcut="UP"/></accelerator>
+                    </MenuItem>
+                </Menu>
+
+                <Menu fx:id="formatMenu" text="Format"/>
+
+            </MenuBar>
+
+            <!-- Editing toolbar -->
+            <ToolBar fx:id="toolBar"
+                     style="-fx-background-color: #1e293b; -fx-border-color: #334155;
+                            -fx-border-width: 0 0 1 0; -fx-padding: 3 6;"/>
+
+            <!-- Screenplay element type indicator (hidden in novel mode) -->
+            <HBox fx:id="elementTypeBar" visible="false" managed="false"
+                  style="-fx-background-color: #1e293b; -fx-padding: 3 12;"
+                  spacing="6">
+                <Label text="Element:" style="-fx-text-fill: #475569; -fx-font-size: 11;"/>
+                <Label fx:id="elementTypeLabel" text="Scene Heading"
+                       style="-fx-text-fill: #7dd3fc; -fx-font-weight: bold; -fx-font-size: 11;
+                              -fx-font-family: 'Courier New';"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="editorContainer"/>
+    </center>
+
+    <bottom>
+        <HBox fx:id="statusBar" spacing="8" alignment="CENTER_LEFT"
+              style="-fx-background-color: #0f172a; -fx-padding: 3 10;">
+            <Label fx:id="autoSaveStatusLabel" text="Auto-save: ON | every 60s"
+                   style="-fx-text-fill: #475569; -fx-font-size: 11;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="wordCountLabel" text=""
+                   style="-fx-text-fill: #475569; -fx-font-size: 11;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

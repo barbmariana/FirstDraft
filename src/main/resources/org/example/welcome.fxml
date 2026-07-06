@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.*?>
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="org.example.ui.WelcomeController"
+      alignment="CENTER" spacing="28"
+      style="-fx-background-color: #0f0f1a; -fx-padding: 48;">
+
+    <Label text="FirstDraft"
+           style="-fx-font-size: 42; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+    <Label text="Your open-source writing companion"
+           style="-fx-font-size: 13; -fx-text-fill: #64748b;"/>
+
+    <HBox spacing="24" alignment="CENTER">
+
+        <!-- Novel Card -->
+        <VBox spacing="12" alignment="CENTER" prefWidth="230" minHeight="200"
+              style="-fx-background-color: #1e1e35; -fx-padding: 28; -fx-background-radius: 10;
+                     -fx-border-color: #2d2d4d; -fx-border-radius: 10; -fx-border-width: 1;">
+            <Label text="Novel"
+                   style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+            <Label text="Write your story, chapter by chapter, with rich formatting."
+                   style="-fx-text-fill: #64748b; -fx-font-size: 12;"
+                   wrapText="true" textAlignment="CENTER" prefWidth="180"/>
+            <Button text="New Novel" onAction="#onNewNovel" prefWidth="170" prefHeight="36"
+                    style="-fx-background-color: #7c3aed; -fx-text-fill: white;
+                           -fx-background-radius: 8; -fx-font-size: 13; -fx-cursor: hand;"/>
+        </VBox>
+
+        <!-- Screenplay Card -->
+        <VBox spacing="12" alignment="CENTER" prefWidth="230" minHeight="200"
+              style="-fx-background-color: #1e1e35; -fx-padding: 28; -fx-background-radius: 10;
+                     -fx-border-color: #2d2d4d; -fx-border-radius: 10; -fx-border-width: 1;">
+            <Label text="Screenplay"
+                   style="-fx-font-size: 22; -fx-font-weight: bold; -fx-text-fill: #e2e8f0;"/>
+            <Label text="Industry-standard format: scene headings, dialogue, SmartType."
+                   style="-fx-text-fill: #64748b; -fx-font-size: 12;"
+                   wrapText="true" textAlignment="CENTER" prefWidth="180"/>
+            <ChoiceBox fx:id="scriptTypeChoice" prefWidth="170"
+                       style="-fx-background-color: #0f0f1a; -fx-mark-highlight-text-fill: white;"/>
+            <Button text="New Screenplay" onAction="#onNewScreenplay" prefWidth="170" prefHeight="36"
+                    style="-fx-background-color: #0284c7; -fx-text-fill: white;
+                           -fx-background-radius: 8; -fx-font-size: 13; -fx-cursor: hand;"/>
+        </VBox>
+
+    </HBox>
+
+    <Button text="Open Existing Project (.fdraft or .fdx)" onAction="#onOpenProject"
+            prefWidth="240"
+            style="-fx-background-color: transparent; -fx-text-fill: #475569;
+                   -fx-border-color: #334155; -fx-border-radius: 8; -fx-border-width: 1;
+                   -fx-padding: 8 20; -fx-font-size: 12; -fx-cursor: hand;"/>
+
+    <Label text="Supports .fdraft (native), .fdx (Final Draft compatible), PDF and TXT export"
+           style="-fx-font-size: 11; -fx-text-fill: #334155;"/>
+</VBox>

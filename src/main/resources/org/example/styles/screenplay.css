@@ -1,0 +1,95 @@
+/* =============================================
+   FirstDraft – Screenplay Formatting Stylesheet
+
+   All measurements: 96px per inch (JavaFX screen).
+   Page size: 8.5in × 11in = 816px × 1056px
+
+   textArea.setPadding: top=96 right=96 bottom=96 left=144
+
+   Element indents (extra px from the action left edge):
+     Character:     3.7in from page left → (3.7×96) - 144 = 211px extra
+     Dialogue left: 2.5in from page left → (2.5×96) - 144 =  96px extra
+     Dialogue right:2.5in from page right→ (816-96) - (816-(2.5×96)) = 144px extra
+     Parenthetical: 3.1in from page left → (3.1×96) - 144 = 153.6 ≈ 154px extra
+     Transition:    right-aligned
+   ============================================= */
+
+/* ---- Outer containers ---- */
+
+.screenplay-editor {
+    -fx-background-color: #1e293b;
+}
+
+.screenplay-page-container {
+    -fx-background-color: #e5e7eb;
+    -fx-padding: 24;
+}
+
+.screenplay-page-scroll {
+    -fx-background-color: transparent;
+    -fx-background-insets: 0;
+    -fx-padding: 0;
+    -fx-border-color: transparent;
+}
+
+.screenplay-page-scroll > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ---- The white page ---- */
+
+.screenplay-text-area {
+    -fx-font-family: "Courier New", Courier, monospace;
+    -fx-font-size: 12pt;
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0, 0, 2);
+}
+
+/* Base text style for all screenplay text */
+.screenplay-text-area .text {
+    -fx-font-family: "Courier New", Courier, monospace;
+    -fx-font-size: 12pt;
+    -fx-fill: #111827;
+}
+
+/* ---- Paragraph element styles ---- */
+
+/* Scene Heading: bold, left-aligned (no extra indent) */
+.screenplay-text-area .scene-heading .text {
+    -fx-font-weight: bold;
+}
+
+/* Action: no extra indent */
+.screenplay-text-area .action {
+}
+
+/* Character: 3.7in from page left → 211px extra from action margin */
+.screenplay-text-area .character {
+    -fx-padding: 0 0 0 211;
+}
+
+.screenplay-text-area .character .text {
+    -fx-font-weight: bold;
+}
+
+/* Dialogue: 2.5in left / 2.5in right */
+.screenplay-text-area .dialogue {
+    -fx-padding: 0 144 0 96;
+}
+
+/* Parenthetical: 3.1in from left */
+.screenplay-text-area .parenthetical {
+    -fx-padding: 0 144 0 154;
+}
+
+/* Transition: right-aligned */
+.screenplay-text-area .transition {
+    -fx-alignment: CENTER_RIGHT;
+}
+
+/* Subheader: bold like scene heading */
+.screenplay-text-area .subheader .text {
+    -fx-font-weight: bold;
+}
